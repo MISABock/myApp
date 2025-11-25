@@ -1,12 +1,14 @@
 import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "./Navbar";
+import { useNavigate } from "react-router-dom";
 
 export default function WatchList() {
 
     const { id } = useParams();
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
+    const navigate = useNavigate();
 
     // Nur Preis laden
     const loadPrice = useCallback(async (symbol) => {
@@ -152,6 +154,27 @@ export default function WatchList() {
                                         : ""}
                                 </div>
                             </div>
+
+                            <button
+                                onClick={() =>
+                                    navigate(`/home/${id}/historyData`, {
+                                        state: { symbol: item.stock.symbol }
+                                    })
+                                }
+                                style={{
+                                    marginTop: "12px",
+                                    padding: "8px 12px",
+                                    backgroundColor: "#3498db",
+                                    borderRadius: "6px",
+                                    border: "none",
+                                    color: "white",
+                                    cursor: "pointer",
+                                    fontSize: "14px"
+                                }}
+                            >
+                                Kursverlauf anzeigen
+                            </button>
+
 
                             <button
                                 onClick={() => deleteItem(item.id)}

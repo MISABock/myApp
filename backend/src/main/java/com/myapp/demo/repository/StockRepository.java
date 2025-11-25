@@ -11,4 +11,5 @@ public interface StockRepository extends JpaRepository<Stock, Long> {
     List<Stock> findBySymbolContainingIgnoreCaseOrNameContainingIgnoreCase(String symbol, String name);
 
     Optional<Stock> findBySymbol(String symbol);
+    
 }

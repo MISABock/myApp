@@ -42,13 +42,21 @@ public class StockPriceService {
 
     public JsonNode getHistory(String symbol) throws Exception {
 
-        String url = "https://query1.finance.yahoo.com/v8/finance/chart/" 
-                + symbol 
-                + "?range=1mo&interval=1d";
+        // Wenn schon ein Punkt drin ist, nehmen wir es 1:1 (z.B. "UBSG.SW")
+        // Wenn kein Punkt drin ist, interpretieren wir es als US Ticker und hängen ".US" an
+        String eodSymbol = symbol.contains(".") ? symbol : symbol + ".US";
+
+        String apiToken = "69246b9adbd9a0.53978027";
+
+        String url = "https://eodhd.com/api/eod/"
+                + eodSymbol
+                + "?api_token=" + apiToken
+                + "&fmt=json";
 
         String response = rest.getForObject(url, String.class);
         return mapper.readTree(response);
     }
+
 
 
 }

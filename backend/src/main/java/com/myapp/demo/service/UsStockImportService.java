@@ -11,11 +11,11 @@ import java.net.URL;
 import java.net.URLConnection;
 
 @Service
-public class StockImportService {
+public class UsStockImportService {
 
     private final StockRepository stockRepository;
 
-    public StockImportService(StockRepository stockRepository) {
+    public UsStockImportService(StockRepository stockRepository) {
         this.stockRepository = stockRepository;
     }
 
