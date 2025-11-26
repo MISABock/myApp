@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import PageFrame from "./PageFrame";
 import Navbar from "./Navbar";
+
 
 export default function StockList() {
 
@@ -58,6 +60,7 @@ export default function StockList() {
     return (
         <div>
             <Navbar id={id} />
+            <PageFrame>
 
             <div
                 style={{
@@ -69,6 +72,7 @@ export default function StockList() {
                     boxShadow: "0 4px 12px rgba(0,0,0,0.12)"
                 }}
             >
+            
                 <h1 style={{ textAlign: "center", marginBottom: "20px" }}>
                     Verfügbare Aktien
                 </h1>
@@ -203,6 +207,7 @@ export default function StockList() {
                     ))}
                 </ul>
             </div>
+          </PageFrame>
         </div>
     );
 }

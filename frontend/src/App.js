@@ -6,6 +6,8 @@ import Settings from "./Settings";
 import WatchList from "./WatchList";
 import LogoutSuccessPage from "./LogoutSuccessPage"; // <--- import hinzufügen
 import HistoryData from "./HistoryData";
+import Register from "./Register";
+import Login from "./login";
 
 
 function App() {
@@ -19,6 +21,8 @@ function App() {
         <Route path="/home/:id/watchlist" element={<WatchList />} />
         <Route path="/home/:id/historyData" element={<HistoryData />} />
         <Route path="/logout-success" element={<LogoutSuccessPage />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/login" element={<Login />} /> 
       </Routes>
     </BrowserRouter>
   );

@@ -1,50 +1,96 @@
 import { useEffect } from "react";
 
 export default function LogoutSuccessPage() {
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      window.location.href = "http://localhost:8080/login";
-    }, 4000);
+      window.location.href = "http://localhost:3000/login";
+    }, 3000);
     return () => clearTimeout(timer);
   }, []);
 
   return (
     <div
       style={{
+        minHeight: "100vh",
+        margin: 0,
+        padding: 0,
         display: "flex",
-        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        height: "100vh",
-        backgroundColor: "#121212",
-        color: "white",
-        fontFamily: "Arial, sans-serif",
-        textAlign: "center"
+        background: "radial-gradient(circle at top, #1f2937 0, #020617 55%)",
+        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
       }}
     >
-      <h1>Logout erfolgreich</h1>
-      <p>Du wurdest erfolgreich ausgeloggt.</p>
-
-      <a
-        href="http://localhost:8080/login"
+      <div
         style={{
-          marginTop: "20px",
-          padding: "10px 20px",
-          backgroundColor: "#70a8ff",
+          width: "100%",
+          maxWidth: "380px",
+          backgroundColor: "rgba(15, 23, 42, 0.95)",
+          borderRadius: "16px",
+          padding: "32px 26px 28px 26px",
+          boxShadow: "0 20px 35px rgba(0,0,0,0.45)",
+          border: "1px solid rgba(148, 163, 184, 0.25)",
           color: "white",
-          textDecoration: "none",
-          borderRadius: "6px",
-          transition: "0.2s"
+          textAlign: "center"
         }}
-        onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#8cbcff")}
-        onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#70a8ff")}
       >
-        Zurück zum Login
-      </a>
+        <h1
+          style={{
+            fontSize: "24px",
+            marginBottom: "6px"
+          }}
+        >
+          Erfolgreich ausgeloggt
+        </h1>
 
-      <p style={{ marginTop: "12px", fontSize: "14px", color: "#aaa" }}>
-        Du wirst automatisch weitergeleitet...
-      </p>
+        <p
+          style={{
+            fontSize: "14px",
+            color: "#9ca3af",
+            marginBottom: "24px"
+          }}
+        >
+          Du wirst gleich automatisch zum Login weitergeleitet.
+        </p>
+
+        <a
+          href="http://localhost:3000/login"
+          style={{
+            display: "inline-block",
+            padding: "10px 20px",
+            borderRadius: "999px",
+            textDecoration: "none",
+            fontSize: "15px",
+            color: "white",
+            background: "linear-gradient(to right, #3b82f6, #6366f1)",
+            boxShadow: "0 10px 18px rgba(59,130,246,0.35)",
+            transition: "transform 0.1s ease, box-shadow 0.1s ease"
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.transform = "translateY(-1px)";
+            e.currentTarget.style.boxShadow =
+              "0 14px 22px rgba(59,130,246,0.45)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.transform = "translateY(0)";
+            e.currentTarget.style.boxShadow =
+              "0 10px 18px rgba(59,130,246,0.35)";
+          }}
+        >
+          Jetzt einloggen
+        </a>
+
+        <p
+          style={{
+            marginTop: "16px",
+            fontSize: "13px",
+            color: "#6b7280"
+          }}
+        >
+          Weiterleitung in wenigen Sekunden...
+        </p>
+      </div>
     </div>
   );
 }

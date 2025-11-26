@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "./Navbar";
 import { useNavigate } from "react-router-dom";
+import PageFrame from "./PageFrame";
+
 
 export default function WatchList() {
 
@@ -69,6 +71,8 @@ export default function WatchList() {
     return (
         <div>
             <Navbar id={id} />
+            <PageFrame>
+            
 
             <div style={{ maxWidth: "1000px", margin: "40px auto", padding: "20px" }}>
                 <h1 style={{ textAlign: "center", marginBottom: "20px" }}>
@@ -196,6 +200,7 @@ export default function WatchList() {
                     ))}
                 </div>
             </div>
+          </PageFrame>
         </div>
     );
 }

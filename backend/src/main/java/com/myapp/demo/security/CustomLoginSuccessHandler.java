@@ -27,9 +27,11 @@ public class CustomLoginSuccessHandler implements AuthenticationSuccessHandler {
 
         String username = authentication.getName();
         User user = userRepository.findByUsername(username);
-
         Long id = user.getId();
 
-        response.sendRedirect("http://localhost:3000/home/" + id);
+        response.setStatus(HttpServletResponse.SC_OK);
+        response.setContentType("application/json");
+        response.getWriter().write("{\"id\": " + id + "}");
     }
+
 }
