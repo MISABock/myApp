@@ -8,7 +8,7 @@ import LogoutSuccessPage from "./LogoutSuccessPage"; // <--- import hinzufügen
 import HistoryData from "./HistoryData";
 import Register from "./Register";
 import Login from "./login";
-
+import PersonalInfo from "./PersonalInfo";  
 
 function App() {
   return (
@@ -23,6 +23,7 @@ function App() {
         <Route path="/logout-success" element={<LogoutSuccessPage />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} /> 
+        <Route path="/home/:id/personalinfo" element={<PersonalInfo />} />
       </Routes>
     </BrowserRouter>
   );

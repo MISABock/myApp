@@ -1,4 +1,5 @@
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { FaRegUserCircle } from "react-icons/fa";
 
 export default function Navbar({ id }) {
   const navigate = useNavigate();
@@ -225,6 +226,28 @@ export default function Navbar({ id }) {
       >
         Logout
       </button>
+      <Link
+        to={`/home/${id}/personalinfo`}
+        style={{
+          marginLeft: "14px",
+          fontSize: "26px",
+          color: "#ffffff",
+          cursor: "pointer",
+          textDecoration: "none",
+          padding: "6px 10px",
+          borderRadius: "50%",
+          transition: "background-color 0.15s ease, color 0.15s ease"
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.backgroundColor = "rgba(255,255,255,0.1)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.backgroundColor = "transparent";
+        }}
+      >
+        <FaRegUserCircle />
+      </Link>
+
     </nav>
   );
 }
