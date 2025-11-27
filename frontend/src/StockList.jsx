@@ -69,7 +69,9 @@ export default function StockList() {
                     padding: "30px",
                     backgroundColor: "white",
                     borderRadius: "12px",
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.12)"
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                    transform: "scale(0.75)",            // kleiner
+                    transformOrigin: "top center",       // sauber zentriert
                 }}
             >
             

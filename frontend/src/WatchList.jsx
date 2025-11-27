@@ -74,7 +74,15 @@ export default function WatchList() {
             <PageFrame>
             
 
-            <div style={{ maxWidth: "1000px", margin: "40px auto", padding: "20px" }}>
+            <div style={{ 
+                maxWidth: "1000px",
+                margin: "40px auto",
+                padding: "20px",
+                transform: "scale(0.75)",            // kleiner
+                transformOrigin: "top center",       // sauber zentriert 
+                        
+              }}                                    
+             >
                 <h1 style={{ textAlign: "center", marginBottom: "20px" }}>
                     Deine Watchlist
                 </h1>

@@ -41,7 +41,7 @@ export default function HistoryData() {
   const firstQuarterIndex = Math.floor(total / 4);
   const middleIndex = Math.floor(total / 2);
   const thirdQuarterIndex = Math.floor((total * 3) / 4);
-  const lastIndex = total - 1;
+  const lastIndex = total-1;
 
   const chartData = {
     labels: labels,
@@ -202,7 +202,13 @@ export default function HistoryData() {
     <div>
       <Navbar id={id} />
       <PageFrame>
-        <div style={{ maxWidth: "900px", margin: "40px auto", padding: "20px" }}>
+        <div style={{ 
+          maxWidth: "900px",
+          margin: "40px auto", 
+          padding: "20px",      
+         }}
+          
+        >
           <h1 style={{ textAlign: "center" }}>{name}</h1>
 
           {error && <p style={{ color: "red" }}>{error}</p>}
@@ -218,10 +224,22 @@ export default function HistoryData() {
                   marginTop: "20px",
                   background: "white",
                   padding: "20px",
-                  borderRadius: "8px"
+                  borderRadius: "8px",
+                  textAlign: "center"
                 }}
               >
-                <Line data={chartData} options={chartOptions} />
+                <div
+                  style={{
+                    display: "inline-block",
+                    width: "100%",
+                    maxWidth: "800px"
+                  }}
+                >
+                  <Line
+                    data={chartData}
+                    options={chartOptions}
+                  />
+                </div>
               </div>
             </div>
           )}

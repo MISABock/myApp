@@ -1,6 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Navbar from "./Navbar";
+import PageFrame from "./PageFrame";
+
 
 export default function Home() {
 
@@ -48,6 +50,8 @@ export default function Home() {
                 background: "linear-gradient(to bottom, #e0f2ff, #c2e0ff)"            }}
         >
             <Navbar id={id} />
+            <PageFrame>
+            
 
             <div
                 style={{
@@ -94,6 +98,7 @@ export default function Home() {
                     Aktien ansehen
                 </button>
             </div>
+          </PageFrame>
         </div>
     );
 
