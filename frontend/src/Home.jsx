@@ -14,7 +14,7 @@ export default function Home() {
 
         async function loadUser() {
             try {
-                const res = await fetch(`http://localhost:8080/api/user/${id}`, {
+                const res = await fetch(`${process.env.REACT_APP_FRONTEND_URL}/api/user/${id}`, {
                     credentials: "include"
                 });
 
@@ -42,7 +42,11 @@ export default function Home() {
     }
 
     return (
-        <div>
+        <div
+            style={{
+                minHeight: "100vh",
+                background: "linear-gradient(to bottom, #e0f2ff, #c2e0ff)"            }}
+        >
             <Navbar id={id} />
 
             <div
@@ -52,7 +56,7 @@ export default function Home() {
                     padding: "30px",
                     backgroundColor: "white",
                     borderRadius: "12px",
-                    boxShadow: "0 4px 14px rgba(0,0,0,0.12)",
+                    boxShadow: "0 4px 14px rgba(0, 0, 0, 0.12)",
                     textAlign: "center"
                 }}
             >
@@ -61,7 +65,7 @@ export default function Home() {
                 </h1>
 
                 <p style={{ marginBottom: "20px", fontSize: "16px", color: "#555" }}>
-                    Deine Benutzer-ID lautet {user.id}
+                    Deine Benutzer ID lautet {user.id}
                 </p>
 
                 <button
@@ -78,11 +82,11 @@ export default function Home() {
                         boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
                         transition: "0.25s"
                     }}
-                    onMouseEnter={e => {
+                    onMouseEnter={(e) => {
                         e.currentTarget.style.backgroundColor = "#356ae6";
                         e.currentTarget.style.transform = "translateY(-2px)";
                     }}
-                    onMouseLeave={e => {
+                    onMouseLeave={(e) => {
                         e.currentTarget.style.backgroundColor = "#3e7aff";
                         e.currentTarget.style.transform = "translateY(0px)";
                     }}
@@ -92,4 +96,5 @@ export default function Home() {
             </div>
         </div>
     );
+
 }

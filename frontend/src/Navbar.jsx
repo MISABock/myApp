@@ -6,7 +6,7 @@ export default function Navbar({ id }) {
 
   const handleLogout = async () => {
     try {
-      await fetch("http://localhost:8080/logout", {
+      await fetch(`${process.env.REACT_APP_FRONTEND_URL}/logout`, {
         method: "POST",
         credentials: "include"
       });
@@ -38,7 +38,7 @@ export default function Navbar({ id }) {
   return (
     <nav
       style={{
-        position: "sticky",
+        position: "fixed",
         top: 0,
         zIndex: 20,
         width: "100%",
@@ -109,7 +109,8 @@ export default function Navbar({ id }) {
         alignItems: "center",
         justifyContent: "center",
         gap: "20px",
-        fontSize: "18px"
+        fontSize: "18px",
+        flex: 1
     }}
     >
     <Link
@@ -192,6 +193,7 @@ export default function Navbar({ id }) {
         Einstellungen
     </Link>
     </div>
+
 
 
       {/* Logout Button */}

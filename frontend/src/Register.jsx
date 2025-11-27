@@ -20,7 +20,7 @@ export default function RegisterPage() {
     };
 
     try {
-      const res = await fetch("http://localhost:8080/auth/register", {
+      const res = await fetch(`${process.env.REACT_APP_FRONTEND_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

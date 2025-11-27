@@ -20,6 +20,8 @@ export default function HistoryData() {
   const { id } = useParams();
   const location = useLocation();
   const symbol = location.state?.symbol;
+  const name = location.state?.name;
+
 
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -117,7 +119,7 @@ export default function HistoryData() {
         setError(null);
 
         const res = await fetch(
-          `http://localhost:8080/api/price/history/${symbol}`,
+          `${process.env.REACT_APP_FRONTEND_URL}/api/price/history/${symbol}`,
           { credentials: "include" }
         );
 
@@ -147,7 +149,7 @@ export default function HistoryData() {
         setNewsError(null);
 
         const res = await fetch(
-          `http://localhost:8080/api/financialNews/${encodeURIComponent(symbol)}`,
+          `${process.env.REACT_APP_FRONTEND_URL}/api/financialNews/${encodeURIComponent(symbol)}`,
           { credentials: "include" }
         );
 
@@ -190,7 +192,7 @@ export default function HistoryData() {
     return (
       <div style={{ padding: "20px" }}>
         <Navbar id={id} />
-        <h1 style={{ textAlign: "center" }}>{symbol}</h1>
+        <h1 style={{ textAlign: "center" }}>{name}</h1>
         <p>Lade Kursverlauf...</p>
       </div>
     );
@@ -201,7 +203,7 @@ export default function HistoryData() {
       <Navbar id={id} />
       <PageFrame>
         <div style={{ maxWidth: "900px", margin: "40px auto", padding: "20px" }}>
-          <h1 style={{ textAlign: "center" }}>{symbol}</h1>
+          <h1 style={{ textAlign: "center" }}>{name}</h1>
 
           {error && <p style={{ color: "red" }}>{error}</p>}
 

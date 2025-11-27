@@ -17,7 +17,7 @@ export default function Login() {
     formData.append("password", password);
 
     try {
-      const res = await fetch("http://localhost:8080/login", {
+      const res = await fetch(`${process.env.REACT_APP_FRONTEND_URL}/login`, {
         method: "POST",
         body: formData,
         credentials: "include"

@@ -3,7 +3,7 @@ export default function PageFrame({ children }) {
     <div
       style={{
         padding: "30px",
-        backgroundColor: "#f0f0f0",
+        background: "linear-gradient(to bottom, #e0f2ff, #c2e0ff)",
         minHeight: "100vh",
         boxSizing: "border-box"
       }}
